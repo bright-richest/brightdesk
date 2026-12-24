@@ -3,234 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BrightDesk — Your shop, always open.</title>
+<title>BrightDesk</title>
 <meta name="description" content="BrightDesk builds AI assistants that answer customer questions and take orders for your shop on Instagram, Facebook and WhatsApp, day and night.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#FAF8F3;
-    --ink:#12140F;
-    --ink-soft:#2A2D26;
-    --muted:#62665C;
-    --faint:#8A8E83;
-    --line:rgba(18,20,15,.14);
-    --line-soft:rgba(18,20,15,.08);
-    --green:#0B2E20;
-    --green-2:#123B2A;
-    --gold:#B98A2F;
-    --gold-bright:#D9A441;
-    --cream:#FFFDF6;
-    --white:#FFFFFF;
-    --bubble-in:#F1EEE3;
-    --radius:28px;
-    --shadow-warm:0 34px 80px rgba(96,74,32,.16),0 8px 24px rgba(96,74,32,.08);
-    --font:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:var(--font);
-    background-color:var(--paper);
-    background-image:radial-gradient(circle,rgba(18,20,15,.055) 1px,transparent 1.1px);
-    background-size:22px 22px;
-    color:var(--ink);
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  ::selection{background:var(--gold-bright);color:var(--ink)}
-  a{color:inherit}
-  button{font-family:inherit;cursor:pointer}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-  .wrap{width:min(1180px,calc(100% - 40px));margin-inline:auto}
-  .serif-it{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+:root{
+  --bg:#faf8f3;--cream:#faf8f3;--surface:#fff;--text:#1a1712;--dim:#6f6a5e;--faint:#a39b8a;
+  --border:#e7e0d0;--accent:#14532d;--ink:#12100d;--green-band:#0d2b1a;--gold:#c9972f;--gold-soft:#d8b25c;--live:#1ed760;
+  --paper:#faf8f3;--muted:#6f6a5e;--line:#e7e0d0;--line-soft:#e7e0d0;--green:#14532d;--gold-bright:#d8b25c;--bubble-in:#f4f0e4;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1152px;margin-inline:auto;padding-inline:20px}
+@media(min-width:640px){.wrap{padding-inline:32px}}
+.lower{text-transform:lowercase}
+.serif-it{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:normal}
+@keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bubble-in{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(30,215,96,.55)}70%{box-shadow:0 0 0 7px rgba(30,215,96,0)}100%{box-shadow:0 0 0 0 rgba(30,215,96,0)}}
+.rise{animation:rise-in .65s cubic-bezier(.22,1,.36,1) both}
+.rise-late{animation:rise-in .65s cubic-bezier(.22,1,.36,1) .15s both}
+.paper-dots{background-image:radial-gradient(circle,rgba(26,23,18,.07) 1px,transparent 1.1px);background-size:22px 22px}
 
-  /* ---------- Floating pill nav ---------- */
-  .nav-shell{position:fixed;inset:14px 0 auto 0;z-index:60;pointer-events:none}
-  .nav{
-    pointer-events:auto;
-    width:min(1180px,calc(100% - 28px));
-    margin-inline:auto;
-    background:var(--ink);
-    color:var(--paper);
-    border-radius:999px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:10px 10px 10px 22px;
-    box-shadow:0 18px 44px rgba(18,20,15,.22);
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--gold-bright);flex:none}
-  .nav-cta{
-    background:var(--paper);color:var(--ink);text-decoration:none;
-    font-weight:600;font-size:.95rem;letter-spacing:-.01em;
-    padding:11px 20px;border-radius:999px;white-space:nowrap;
-    transition:background .2s ease,transform .2s ease;
-  }
-  .nav-cta:hover{background:var(--gold-bright);transform:translateY(-1px)}
+/* nav */
+.nav-shell{position:fixed;top:0;left:0;right:0;z-index:40;padding:12px 12px 0;pointer-events:none}
+@media(min-width:640px){.nav-shell{padding-inline:20px}}
+.nav{pointer-events:auto;max-width:896px;margin-inline:auto;background:var(--ink);color:#fff;border-radius:999px;
+  display:flex;align-items:center;gap:8px;padding:8px 8px 8px 24px;box-shadow:0 18px 44px rgba(26,23,18,.28)}
+.wordmark{display:inline-flex;align-items:baseline;min-height:40px;text-decoration:none;color:inherit;white-space:nowrap}
+.wordmark .wm-bright{font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px}
+.wordmark .wm-desk{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.nav-links{display:none;margin-inline:auto}
+@media(min-width:768px){.nav-links{display:flex;align-items:center}}
+.nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;padding:0 14px;min-height:40px;
+  display:inline-flex;align-items:center;border-radius:999px;text-transform:lowercase;transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-cta{margin-left:auto;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;
+  min-height:42px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:background .2s}
+@media(min-width:768px){.nav-cta{margin-left:0}}
+.nav-cta:hover{background:var(--cream)}
+.nav-cta svg{transition:transform .2s}.nav-cta:hover svg{transform:translate(2px,-2px)}
 
-  /* ---------- Hero ---------- */
-  .hero{padding:158px 0 92px}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .eyebrow{
-    display:flex;align-items:center;gap:10px;
-    font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);
-  }
-  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
-  h1{
-    margin-top:26px;
-    font-size:clamp(3.6rem,6.6vw,6.1rem);
-    line-height:.94;font-weight:650;letter-spacing:-.042em;
-  }
-  h1 .serif-it{font-size:1.04em;color:var(--green)}
-  .hero-sub{
-    margin-top:28px;max-width:38ch;
-    font-size:clamp(1.14rem,1.7vw,1.38rem);line-height:1.45;color:var(--muted);letter-spacing:-.01em;
-  }
-  .hero-actions{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;
-    border-radius:999px;padding:17px 30px;
-    font-size:1.02rem;font-weight:650;letter-spacing:-.01em;text-decoration:none;
-    transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
-  }
-  .btn-black{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink)}
-  .btn-black:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px)}
-  .btn-outline{background:var(--white);color:var(--ink);border:1.5px solid var(--line)}
-  .btn-outline:hover{border-color:var(--ink);transform:translateY(-2px)}
-  .hero-note{margin-top:18px;font-size:.98rem;color:var(--muted)}
-  .hero-note .serif-it{color:var(--ink-soft);font-size:1.06em}
+/* hero */
+.hero{background:var(--cream);text-align:center;padding:144px 0 96px}
+@media(min-width:640px){.hero{padding-top:176px}}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:lowercase;color:var(--dim)}
+h1{margin:24px auto 0;max-width:896px;font-size:3.3rem;font-weight:700;text-transform:lowercase;line-height:1.02;letter-spacing:-.03em}
+@media(min-width:640px){h1{font-size:72px}}
+@media(min-width:1024px){h1{font-size:5.6rem}}
+h1 .serif-it{color:#8a8172}
+.hero-sub{margin:28px auto 0;max-width:672px;font-size:18px;line-height:1.65;color:var(--dim)}
+@media(min-width:640px){.hero-sub{font-size:20px}}
+.hero-sub strong{color:var(--text);font-weight:700}
+.hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;
+  font-size:15px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:background .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn-ink{background:var(--ink);color:#fff;box-shadow:0 10px 28px rgba(26,23,18,.22)}
+.btn-ink:hover{background:#000}
+.btn-white{background:#fff;color:var(--ink);border-color:var(--border);box-shadow:0 6px 20px rgba(26,23,18,.06)}
+.btn-white:hover{border-color:var(--faint)}
+.hero-note{margin-top:20px;font-size:14px;font-weight:500;color:var(--dim)}
+.channel-row{margin-top:36px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;font-weight:500;color:var(--dim)}
+.channel-circle{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--border);
+  box-shadow:0 4px 14px rgba(26,23,18,.05);display:grid;place-items:center;color:var(--ink)}
+.channel-names{display:none}
+@media(min-width:640px){.channel-names{display:inline}}
 
-  /* ---------- Chat illustration ---------- */
-  .chat-figure{min-width:0}
-  .chat-window{
-    background:var(--cream);
-    border:1px solid var(--line-soft);
-    border-radius:36px;
-    box-shadow:var(--shadow-warm);
-    padding:26px 26px 30px;
-  }
-  .chat-head{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line-soft)}
-  .chat-avatar{
-    width:48px;height:48px;border-radius:50%;flex:none;
-    background:var(--green);color:var(--paper);
-    display:grid;place-items:center;font-weight:700;font-size:.95rem;letter-spacing:.02em;
-    position:relative;
-  }
-  .chat-avatar::after{
-    content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;
-    background:#3E9B5F;border:2.5px solid var(--cream);
-  }
-  .chat-head-name{font-weight:700;font-size:1.06rem;letter-spacing:-.015em;line-height:1.2}
-  .chat-head-time{font-size:.9rem;color:var(--faint);margin-top:2px}
-  .chat-head-time .serif-it{color:var(--gold);font-size:1.02em}
-  .chat-body{display:flex;flex-direction:column;gap:12px;padding-top:24px}
-  .bubble{
-    max-width:82%;padding:14px 18px;border-radius:22px;
-    font-size:1.02rem;line-height:1.42;letter-spacing:-.008em;
-    animation:bubble-in .55s cubic-bezier(.22,1,.36,1) both;
-  }
-  .bubble-in{align-self:flex-start;background:var(--bubble-in);color:var(--ink);border-bottom-left-radius:7px}
-  .bubble-out{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:7px}
-  .bubble:nth-child(1){animation-delay:.1s}
-  .bubble:nth-child(2){animation-delay:.28s}
-  .bubble:nth-child(3){animation-delay:.46s}
-  .bubble:nth-child(4){animation-delay:.64s}
-  @keyframes bubble-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .chat-caption{
-    margin-top:22px;text-align:center;
-    font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);
-  }
+/* dark chat illustration */
+.chat-figure{margin:64px auto 0;max-width:860px;text-align:left}
+@media(min-width:640px){.chat-figure{margin-top:80px}}
+.chat-card{overflow:hidden;border-radius:1.75rem;background:#0b141a;box-shadow:0 36px 80px rgba(60,48,28,.28),0 0 0 1px rgba(0,0,0,.1)}
+@media(min-width:640px){.chat-card{border-radius:2rem}}
+.chat-head{background:#1f2c34;padding:16px 20px;display:flex;align-items:center;gap:12px}
+@media(min-width:640px){.chat-head{padding-inline:24px}}
+.chat-avatar-b{width:40px;height:40px;border-radius:50%;background:#0e9f5a;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;flex:none}
+.chat-head-name{font-size:15px;font-weight:700;color:#fff;line-height:1.25}
+.chat-head-status{font-size:12px;color:#8696a0;display:flex;align-items:center;gap:6px;margin-top:1px}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--live);animation:live-pulse 2s infinite}
+.chat-head-time{margin-left:auto;font-size:12px;font-weight:600;color:#8696a0}
+.chat-body{padding:24px 16px;display:flex;flex-direction:column;gap:10px}
+@media(min-width:640px){.chat-body{padding:32px}}
+.cbubble{max-width:84%;padding:10px 16px;font-size:15px;line-height:1.4;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.25);
+  animation:bubble-in .45s cubic-bezier(.22,1,.36,1) both}
+@media(min-width:640px){.cbubble{max-width:68%}}
+.cbubble-out{align-self:flex-end;background:#005c4b;color:#fff;border-top-right-radius:4px}
+.cbubble-in{align-self:flex-start;background:#1f2c34;color:#e9edef;border-top-left-radius:4px}
+.cbubble .stamp{float:right;margin:10px 0 0 10px;font-size:11px;display:inline-flex;align-items:center;gap:3px}
+.cbubble-out .stamp{color:rgba(255,255,255,.7)}
+.cbubble-in .stamp{color:#8696a0}
+.cbubble:nth-child(1){animation-delay:.10s}.cbubble:nth-child(2){animation-delay:.38s}
+.cbubble:nth-child(3){animation-delay:.66s}.cbubble:nth-child(4){animation-delay:.94s}
+.fake-composer{display:flex;gap:8px;padding:4px 16px 24px}
+@media(min-width:640px){.fake-composer{padding-inline:32px}}
+.fake-input{flex:1;min-height:46px;border-radius:999px;background:#2a3942;color:#8696a0;font-size:15px;display:flex;align-items:center;padding:0 20px}
+.fake-send{width:46px;height:46px;border-radius:50%;background:#0e9f5a;color:#fff;display:grid;place-items:center;flex:none}
+.chat-caption{margin-top:20px;text-align:center;font-size:13px;font-weight:500;text-transform:lowercase;color:var(--faint)}
 
-  /* ---------- Sections ---------- */
-  section{padding:104px 0}
-  .section-rule{border-top:1px solid var(--line)}
-  .section-head{max-width:820px}
-  h2{
-    margin-top:24px;
-    font-size:clamp(2.7rem,5vw,4.4rem);
-    line-height:1.0;font-weight:650;letter-spacing:-.04em;
-  }
-  h2 .serif-it{color:var(--green);font-size:1.04em}
-  .lede{margin-top:26px;font-size:clamp(1.12rem,1.6vw,1.32rem);line-height:1.55;color:var(--muted);max-width:56ch;letter-spacing:-.008em}
+/* sections */
+section.light{padding:96px 0;scroll-margin-top:112px}
+@media(min-width:640px){section.light{padding:128px 0}}
+section.ruled{border-top:1px solid var(--border)}
+.label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:lowercase;color:var(--dim)}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--text);flex:none}
+.label.center{justify-content:center}
+.label.dark{color:var(--gold-soft)}.label.dark::before{background:var(--gold-soft)}
+h2{margin-top:20px;font-size:36px;font-weight:700;text-transform:lowercase;line-height:1.08;letter-spacing:-.025em}
+@media(min-width:640px){h2{font-size:48px}}
+.what-block{max-width:768px}
+.what-body{margin-top:28px;max-width:672px;font-size:18px;line-height:1.65;color:var(--dim)}
+.pull-line{margin-top:64px;border-top:1px solid var(--border);padding-top:40px;font-size:30px;font-weight:700;
+  text-transform:lowercase;line-height:1.3;letter-spacing:-.02em}
+@media(min-width:640px){.pull-line{font-size:36px}}
+.pull-line .serif-it{color:var(--accent)}
 
-  .what-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
-  .what-copy p{font-size:clamp(1.12rem,1.6vw,1.3rem);line-height:1.6;color:var(--muted);letter-spacing:-.008em}
-  .what-copy p + p{margin-top:26px;color:var(--ink);font-weight:600}
-  .what-copy p + p .serif-it{color:var(--gold);font-weight:600}
+/* how it works */
+.how-grid{display:grid;gap:48px;align-items:start}
+@media(min-width:1024px){.how-grid{grid-template-columns:.92fr 1.08fr;gap:64px}}
+h2 .dim-it{color:var(--dim)}
+.steps{margin-top:40px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.step{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:24px;
+  padding:20px;display:flex;gap:14px;align-items:flex-start;opacity:.45;transition:opacity .3s,background .3s,border-color .3s,box-shadow .3s;color:var(--text)}
+@media(min-width:640px){.step{padding:24px}}
+.step:hover{opacity:.75}
+.step.active{background:#fff;border-color:var(--border);box-shadow:0 18px 44px rgba(60,48,28,.12);opacity:1}
+.step-num{width:28px;height:28px;border-radius:50%;background:#efe9da;color:var(--dim);font-size:13px;font-weight:700;
+  display:grid;place-items:center;flex:none;margin-top:1px}
+.step.active .step-num{background:var(--ink);color:#fff}
+.step-title{display:block;font-size:19px;font-weight:700;text-transform:lowercase;letter-spacing:-.02em}
+.step-desc{display:block;margin-top:6px;max-width:448px;font-size:15px;line-height:1.6;color:var(--dim)}
+.how-visual{min-width:0}
+@media(min-width:1024px){.how-visual{position:sticky;top:112px}}
+.how-body{min-height:340px;display:flex;flex-direction:column;justify-content:center;padding:24px 16px;gap:12px}
+@media(min-width:640px){.how-body{min-height:380px;padding:24px 32px}}
+.channel-check{display:flex;align-items:center;gap:16px;border-radius:16px;background:#1f2c34;color:#e9edef;
+  padding:16px 20px;animation:bubble-in .45s cubic-bezier(.22,1,.36,1) both}
+.channel-check .glyph{color:#e9edef;display:grid;place-items:center}
+.channel-check .cname{flex:1;font-size:16px;font-weight:700}
+.check-circle{width:24px;height:24px;border-radius:50%;background:var(--live);color:#06230f;display:grid;place-items:center;flex:none}
+.order-illus{border-radius:16px;border:1px solid rgba(30,215,96,.4);background:#0e2417;color:#e9edef;padding:20px;
+  animation:bubble-in .45s cubic-bezier(.22,1,.36,1) both}
+.order-illus-head{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--live)}
+.order-illus dl{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.order-illus .orow{display:flex;justify-content:space-between;gap:18px}
+.order-illus dt{color:#8696a0}.order-illus dd{font-weight:600;text-align:right}
+.order-illus .ototal{border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+.order-illus .ototal dd{font-weight:800;color:var(--live)}
+.order-illus-foot{margin-top:16px;font-size:13px;color:#8696a0}
 
-  /* ---------- Steps ---------- */
-  .steps{margin-top:64px;border-top:1px solid var(--line)}
-  .step{
-    width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);
-    display:grid;grid-template-columns:110px 1fr auto;gap:28px;align-items:baseline;
-    padding:38px 6px;color:var(--ink);
-    opacity:.48;transition:opacity .35s ease;
-  }
-  .step:hover{opacity:.78}
-  .step.active{opacity:1}
-  .step-num{font-family:var(--serif);font-style:italic;font-weight:500;font-size:2rem;color:var(--gold);line-height:1}
-  .step-title{display:block;font-size:clamp(1.55rem,3vw,2.35rem);font-weight:650;letter-spacing:-.03em;line-height:1.12}
-  .step-desc{display:block;margin-top:12px;font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:52ch;letter-spacing:-.008em}
-  .step-arrow{font-size:1.5rem;color:var(--gold);transition:transform .35s ease;align-self:center}
-  .step.active .step-arrow{transform:translateX(4px) rotate(-45deg)}
+/* who */
+.who-head{text-align:center}
+.who-head h2{max-width:768px;margin-inline:auto}
+.who-head h2 .serif-it{color:#8a8172}
+.who-sub{margin:24px auto 0;max-width:576px;font-size:18px;line-height:1.6;color:var(--dim)}
+.who-card{margin:56px auto 0;max-width:896px;background:#fff;border:1px solid var(--border);border-radius:2rem;
+  padding:20px;box-shadow:0 24px 60px rgba(60,48,28,.10)}
+@media(min-width:640px){.who-card{padding:32px}}
+.who-list{list-style:none;display:grid;gap:12px}
+@media(min-width:640px){.who-list{grid-template-columns:1fr 1fr}}
+.who-list li{min-height:54px;display:flex;align-items:center;gap:12px;border-radius:16px;background:#f4f0e4;
+  padding:14px 20px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.who-list svg{color:var(--accent);flex:none}
 
-  /* ---------- Who it's for ---------- */
-  .who-list{
-    margin-top:64px;list-style:none;
-    display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px;
-  }
-  .who-list li{
-    display:flex;align-items:baseline;gap:14px;
-    padding:26px 2px;border-top:1px solid var(--line);
-    font-size:1.22rem;font-weight:600;letter-spacing:-.02em;line-height:1.3;
-  }
-  .who-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;transform:translateY(-2px)}
+/* closing */
+.closing{background:var(--green-band);color:#fff;scroll-margin-top:80px}
+.closing-inner{padding-top:96px;padding-bottom:56px}
+@media(min-width:640px){.closing-inner{padding-top:128px}}
+.closing-grid{display:grid;gap:48px;align-items:start}
+@media(min-width:1024px){.closing-grid{grid-template-columns:.95fr 1.05fr;gap:64px}}
+.closing h2{color:#fff}
+@media(min-width:640px){.closing h2{font-size:60px}}
+.closing h2 .serif-it{color:var(--gold-soft)}
+.closing-sub{margin-top:24px;max-width:448px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.7)}
+.closing-cta{margin-top:40px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.btn-outline-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-outline-dark:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.closing-note{font-size:14px;font-weight:500;color:rgba(255,255,255,.55)}
+.form-card{background:var(--cream);color:var(--text);border-radius:1.75rem;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+@media(min-width:640px){.form-card{padding:32px}}
+.form-grid{display:grid;gap:20px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}.form-wide{grid-column:span 2}}
+.field label{display:block;margin-bottom:8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:lowercase;color:var(--dim)}
+.field label .opt{font-weight:500;color:var(--faint)}
+.field input,.field select,.field textarea{width:100%;min-height:52px;font-family:inherit;font-size:15px;color:var(--text);
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:0 16px;transition:border-color .2s}
+.field select{appearance:none;-webkit-appearance:none}
+.field textarea{min-height:0;padding:14px 16px;line-height:1.55;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.form-submit{margin-top:24px;width:100%;justify-content:center}
+@media(min-width:640px){.form-submit{width:auto}}
+.form-note{display:none;margin-top:20px;border-radius:16px;background:#f7ead2;padding:12px 16px;
+  font-size:14px;font-weight:600;line-height:1.55;color:#7a5410}
+.form-note.show{display:block}
+.footer{margin-top:80px;border-top:1px solid rgba(255,255,255,.12);padding-top:32px;padding-bottom:env(safe-area-inset-bottom);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.footer-channels{list-style:none;display:flex;gap:20px;color:rgba(255,255,255,.7)}
+.footer-channels li{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.footer-channels .fname{display:none}
+@media(min-width:640px){.footer-channels .fname{display:inline}}
+.footer-based{font-size:14px;font-weight:500;color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+<style id="live-demo-css">
 
-  /* ---------- Closing band ---------- */
-  .closing{background:var(--green);color:var(--paper);padding:116px 0 44px}
-  .closing-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-  .closing .eyebrow{color:rgba(250,248,243,.75)}
-  .closing .eyebrow::before{background:var(--gold-bright)}
-  .closing h2{color:var(--paper)}
-  .closing h2 .serif-it{color:var(--gold-bright)}
-  .closing-copy{margin-top:28px;font-size:clamp(1.14rem,1.7vw,1.36rem);line-height:1.55;color:rgba(250,248,243,.78);max-width:34ch}
-  .closing-based{margin-top:44px;display:flex;align-items:center;gap:12px;font-size:1rem;color:rgba(250,248,243,.85)}
-  .closing-based::before{content:"";width:34px;height:1px;background:var(--gold-bright);flex:none}
-  .form-card{
-    background:var(--paper);color:var(--ink);
-    border-radius:32px;padding:38px;
-    box-shadow:0 34px 80px rgba(0,0,0,.28);
-  }
-  .form-card h3{font-size:1.5rem;font-weight:700;letter-spacing:-.025em}
-  .form-card h3 .serif-it{color:var(--green)}
-  .field{margin-top:22px}
-  .field label{display:block;font-size:.86rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
-  .field input,.field textarea{
-    width:100%;font-family:inherit;font-size:1.02rem;color:var(--ink);
-    background:var(--white);border:1.5px solid var(--line);border-radius:16px;
-    padding:15px 17px;transition:border-color .2s ease;
-  }
-  .field textarea{min-height:118px;resize:vertical;line-height:1.5}
-  .field input::placeholder,.field textarea::placeholder{color:var(--faint)}
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
-  .form-submit{margin-top:28px;width:100%;justify-content:center}
-  .form-note{
-    display:none;margin-top:20px;padding:16px 18px;border-radius:16px;
-    background:var(--bubble-in);border:1px solid var(--line-soft);
-    font-size:.96rem;line-height:1.55;color:var(--ink-soft);
-  }
-  .form-note.show{display:block}
-  .footer{
-    margin-top:96px;padding-top:30px;border-top:1px solid rgba(250,248,243,.18);
-    display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
-    color:rgba(250,248,243,.7);font-size:.95rem;
-  }
-  .footer .brand{color:var(--paper);font-size:1rem}
-
-  /* ---------- Live assistant modal ---------- */
   .modal-overlay{
     position:fixed;inset:0;z-index:100;
     background:rgba(11,20,15,.52);
@@ -333,41 +320,8 @@
   .send-btn:hover{background:var(--green);transform:translateY(-1px)}
   body.modal-open{overflow:hidden}
 
-  /* ---------- Responsive ---------- */
-  @media (max-width:960px){
-    .hero{padding:128px 0 72px}
-    .hero-grid{grid-template-columns:1fr;gap:52px}
-    .hero-sub{max-width:44ch}
-    .chat-figure{max-width:560px}
-    .what-grid{grid-template-columns:1fr;gap:36px}
-    .who-list{grid-template-columns:repeat(2,1fr)}
-    .closing-grid{grid-template-columns:1fr;gap:52px}
-    section{padding:80px 0}
-    .closing{padding:88px 0 40px}
-  }
+  
   @media (max-width:600px){
-    .wrap{width:calc(100% - 36px)}
-    .eyebrow{font-size:.7rem;letter-spacing:.16em}
-    .chat-caption{font-size:.68rem;letter-spacing:.18em}
-    .nav{padding:8px 8px 8px 18px}
-    .brand{font-size:1rem}
-    .nav-cta{padding:10px 16px;font-size:.9rem}
-    .hero{padding:118px 0 64px}
-    h1{font-size:clamp(3.15rem,14.5vw,4.2rem)}
-    .hero-actions{flex-direction:column;align-items:stretch}
-    .hero-actions .btn{justify-content:center}
-    .hero-note{text-align:center}
-    .chat-window{padding:20px 18px 24px;border-radius:30px}
-    .bubble{max-width:88%;font-size:.99rem}
-    section{padding:68px 0}
-    .steps{margin-top:48px}
-    .step{grid-template-columns:64px 1fr;gap:18px;padding:30px 2px}
-    .step-num{font-size:1.6rem}
-    .step-arrow{display:none}
-    .who-list{grid-template-columns:1fr;margin-top:48px}
-    .who-list li{padding:21px 2px;font-size:1.14rem}
-    .form-card{padding:28px 22px;border-radius:26px}
-    .footer{margin-top:64px}
     .modal-panel{top:auto;bottom:0;right:0;left:0;width:100%;height:94dvh;border-radius:30px 30px 0 0;transform:translateY(103%)}
     .modal-overlay.open .modal-panel{transform:none}
     .modal-head{border-radius:30px 30px 0 0;padding:18px 20px}
@@ -375,168 +329,192 @@
     .chips{padding:12px 18px 4px}
     .modal-form{padding:14px 18px calc(18px + env(safe-area-inset-bottom))}
   }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  }
+
 </style>
 </head>
 <body>
-
 <header class="nav-shell">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>BrightDesk</a>
-    <a class="nav-cta" href="#contact">Get in touch&nbsp;↗</a>
+    <a class="wordmark" href="#top"><span class="wm-bright">Bright</span><span class="wm-desk">Desk</span></a>
+    <div class="nav-links">
+      <a href="#what-we-do">What we do</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#who-its-for">Who it&rsquo;s for</a>
+    </div>
+    <a class="nav-cta" href="#lets-talk">Get in touch <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </nav>
 </header>
-
 <main id="top">
-
-  <!-- Hero -->
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
+  <section class="hero paper-dots">
+    <div class="wrap">
+      <div class="rise">
         <p class="eyebrow">AI assistants for Ghana&rsquo;s businesses</p>
-        <h1>Your shop,<br><span class="serif-it">always</span> open.</h1>
-        <p class="hero-sub">Turn customer messages into orders, around the clock. An AI assistant for your shop on Instagram, Facebook and WhatsApp.</p>
+        <h1>Your shop, <span class="serif-it">always</span> open.</h1>
+        <p class="hero-sub"><strong>Turn customer messages into orders, around the clock.</strong> An AI assistant for your shop on Instagram, Facebook and WhatsApp.</p>
         <div class="hero-actions">
-          <button class="btn btn-black" type="button" data-open-chat>Try a live assistant&nbsp;↗</button>
-          <a class="btn btn-outline" href="#contact">Get in touch</a>
+          <button class="btn btn-ink" type="button" data-open-chat>Try a live assistant <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+          <a class="btn btn-white" href="#lets-talk">Get in touch <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
         </div>
         <p class="hero-note">Chat and place an order with a sample store.</p>
+        <div class="channel-row">
+          <span>on</span>
+          <span class="channel-circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></span>
+          <span class="channel-circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></span>
+          <span class="channel-circle" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path fill="currentColor" stroke="none" d="M9.2 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c.5 1 1.4 1.9 2.4 2.4l.5-.4c.2-.1.4-.2.6-.1l1.7.7c.4.1.4.3.4.5v.6c0 .3 0 .6-.5.8-2.9 1-7.2-3.3-6.2-6.2z" transform="scale(.92) translate(1 1)"/></svg></span>
+          <span class="channel-names">Instagram, Facebook and WhatsApp</span>
+        </div>
       </div>
-
-      <figure class="chat-figure">
-        <div class="chat-window" aria-label="Example chat with a shop assistant at 2:00 am">
+      <figure class="chat-figure rise-late">
+        <div class="chat-card" aria-label="Example chat with a shop assistant at 2:00 am">
           <div class="chat-head">
-            <div class="chat-avatar" aria-hidden="true">BD</div>
+            <div class="chat-avatar-b" aria-hidden="true">B</div>
             <div>
               <p class="chat-head-name">Your shop&rsquo;s assistant</p>
-              <p class="chat-head-time"><span class="serif-it">2:00 am</span> &middot; online</p>
+              <p class="chat-head-status"><span class="online-dot" aria-hidden="true"></span>online</p>
             </div>
+            <span class="chat-head-time">2:00 am</span>
           </div>
           <div class="chat-body">
-            <p class="bubble bubble-out">Hi! Are you still taking orders?</p>
-            <p class="bubble bubble-in">Yes, we&rsquo;re here! What would you like to order?</p>
-            <p class="bubble bubble-out">Can I get it delivered in Accra?</p>
-            <p class="bubble bubble-in">Let&rsquo;s check delivery for your area. Where in Accra are you?</p>
+            <p class="cbubble cbubble-out">Hi! Are you still taking orders?<span class="stamp">2:00 am <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#53bdeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4 4L14 9M10 17l1.5 1.5L20 10"/></svg></span></p>
+            <p class="cbubble cbubble-in">Yes, we&rsquo;re here! What would you like to order?<span class="stamp">2:00 am</span></p>
+            <p class="cbubble cbubble-out">Can I get it delivered in Accra?<span class="stamp">2:01 am <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#53bdeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4 4L14 9M10 17l1.5 1.5L20 10"/></svg></span></p>
+            <p class="cbubble cbubble-in">Let&rsquo;s check delivery for your area. Where in Accra are you?<span class="stamp">2:01 am</span></p>
+          </div>
+          <div class="fake-composer" aria-hidden="true">
+            <div class="fake-input">Message</div>
+            <div class="fake-send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L20 4l-4.5 16-3.2-6.8L4 12z"/><path d="M12.3 13.2L20 4"/></svg></div>
           </div>
         </div>
         <figcaption class="chat-caption">An illustration of always-on service</figcaption>
       </figure>
     </div>
-  </div>
+  </section>
 
-  <!-- What we do -->
-  <section class="section-rule" id="what">
-    <div class="wrap what-grid">
-      <div class="section-head">
-        <p class="eyebrow">What we do</p>
-        <h2>No missed messages. No missed <span class="serif-it">opportunities.</span></h2>
+  <section class="light" id="what-we-do">
+    <div class="wrap">
+      <div class="what-block">
+        <p class="label">What we do</p>
+        <h2>No missed messages. <span style="color:var(--faint)">No missed opportunities.</span></h2>
+        <p class="what-body">BrightDesk builds AI assistants that answer customer questions and take orders for your shop on Instagram, Facebook and WhatsApp, day and night.</p>
       </div>
-      <div class="what-copy">
-        <p>BrightDesk builds AI assistants that answer customer questions and take orders for your shop on Instagram, Facebook and WhatsApp, day and night.</p>
-        <p>Every DM gets an answer. Every order gets taken. <span class="serif-it">Even at 2am.</span></p>
+      <p class="pull-line">Every DM gets an answer. Every order gets taken. <span class="serif-it">Even at 2am.</span></p>
+    </div>
+  </section>
+
+  <section class="light ruled" id="how-it-works">
+    <div class="wrap how-grid">
+      <div>
+        <p class="label">How it works</p>
+        <h2>Set up. Switch on. <span class="serif-it dim-it">Keep selling.</span></h2>
+        <ol class="steps">
+          <li><button class="step active" type="button" data-step="1" aria-pressed="true">
+            <span class="step-num">1</span>
+            <span><span class="step-title">Meet customers where they are</span>
+            <span class="step-desc">We set up your assistant on the channels your customers already use.</span></span>
+          </button></li>
+          <li><button class="step" type="button" data-step="2" aria-pressed="false">
+            <span class="step-num">2</span>
+            <span><span class="step-title">Let your assistant handle the chat</span>
+            <span class="step-desc">It answers questions, shares prices and takes orders any time of day.</span></span>
+          </button></li>
+          <li><button class="step" type="button" data-step="3" aria-pressed="false">
+            <span class="step-num">3</span>
+            <span><span class="step-title">Get every order, instantly</span>
+            <span class="step-desc">Every order lands with you instantly, ready to deliver.</span></span>
+          </button></li>
+        </ol>
+      </div>
+      <div class="how-visual">
+        <div class="chat-card" aria-hidden="true">
+          <div class="chat-head">
+            <div class="chat-avatar-b">B</div>
+            <div>
+              <p class="chat-head-name">Your shop&rsquo;s assistant</p>
+              <p class="chat-head-status"><span class="online-dot"></span>online</p>
+            </div>
+            <span class="chat-head-time">2:00 am</span>
+          </div>
+          <div class="how-body" id="how-visual-body"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="section-rule" id="how">
+  <section class="light ruled" id="who-its-for">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Set up. Switch on. <span class="serif-it">Keep selling.</span></h2>
+      <div class="who-head">
+        <p class="label center">Who it&rsquo;s for</p>
+        <h2>For businesses that <span class="serif-it">sell in the chat.</span></h2>
+        <p class="who-sub">Built for small businesses, including online shops and boutiques running Instagram, Facebook or TikTok ads.</p>
       </div>
-      <div class="steps" role="group" aria-label="How it works, step by step">
-        <button class="step active" type="button" aria-pressed="true">
-          <span class="step-num">01</span>
-          <span>
-            <span class="step-title">Meet customers where they are</span>
-            <span class="step-desc">We set up your assistant on the channels your customers already use.</span>
-          </span>
-          <span class="step-arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="step" type="button" aria-pressed="false">
-          <span class="step-num">02</span>
-          <span>
-            <span class="step-title">Let your assistant handle the chat</span>
-            <span class="step-desc">It answers questions, shares prices and takes orders any time of day.</span>
-          </span>
-          <span class="step-arrow" aria-hidden="true">&rarr;</span>
-        </button>
-        <button class="step" type="button" aria-pressed="false">
-          <span class="step-num">03</span>
-          <span>
-            <span class="step-title">Get every order, instantly</span>
-            <span class="step-desc">Every order lands with you instantly, ready to deliver.</span>
-          </span>
-          <span class="step-arrow" aria-hidden="true">&rarr;</span>
-        </button>
+      <div class="who-card">
+        <ul class="who-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Online shops &amp; boutiques</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Electronics &amp; appliance stores</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Fashion sellers</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Skincare &amp; beauty brands</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Real estate &amp; short-let agents</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Event vendors</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Who it's for -->
-  <section class="section-rule" id="who">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Who it&rsquo;s for</p>
-        <h2>For businesses that sell in the <span class="serif-it">chat.</span></h2>
-        <p class="lede">Built for small businesses, including online shops and boutiques running Instagram, Facebook or TikTok ads.</p>
-      </div>
-      <ul class="who-list">
-        <li>Online shops &amp; boutiques</li>
-        <li>Electronics &amp; appliance stores</li>
-        <li>Fashion sellers</li>
-        <li>Skincare &amp; beauty brands</li>
-        <li>Real estate &amp; short-let agents</li>
-        <li>Event vendors</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Let's talk -->
-  <section class="closing" id="contact">
-    <div class="wrap">
+  <section class="closing" id="lets-talk">
+    <div class="wrap closing-inner">
       <div class="closing-grid">
         <div>
-          <p class="eyebrow">Let&rsquo;s talk</p>
+          <p class="label dark">Let&rsquo;s talk</p>
           <h2>Keep your shop <span class="serif-it">open.</span></h2>
-          <p class="closing-copy">Tell us about your business.</p>
-          <p class="closing-based">Based in Accra, Ghana.</p>
+          <p class="closing-sub">Tell us about your business.</p>
+          <div class="closing-cta">
+            <button class="btn btn-outline-dark" type="button" data-open-chat>Try a live assistant <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+            <p class="closing-note">Chat and place an order with a sample store.</p>
+          </div>
         </div>
-
         <form class="form-card" id="contact-form" novalidate>
-          <h3>Get in <span class="serif-it">touch</span></h3>
-          <div class="field">
-            <label for="f-name">Your name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Ama Serwaa" required>
+            </div>
+            <div class="field">
+              <label for="f-business">Business name</label>
+              <input id="f-business" name="business" type="text" autocomplete="organization" placeholder="Ama&rsquo;s Boutique" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone / WhatsApp</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="024 000 0000" required>
+            </div>
+            <div class="field">
+              <label for="f-channel">Where do your customers message you?</label>
+              <select id="f-channel" name="channel">
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>WhatsApp</option>
+                <option selected>All three</option>
+              </select>
+            </div>
+            <div class="field form-wide">
+              <label for="f-message">About your business <span class="opt">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="3" placeholder="What you sell, and when the messages usually come in&hellip;"></textarea>
+            </div>
           </div>
-          <div class="field">
-            <label for="f-business">Business</label>
-            <input id="f-business" name="business" type="text" autocomplete="organization" placeholder="Your shop or business name" required>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone / WhatsApp</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 024 000 0000" required>
-          </div>
-          <div class="field">
-            <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" placeholder="Tell us about your business&hellip;" required></textarea>
-          </div>
-          <button class="btn btn-black form-submit" type="submit">Get in touch&nbsp;↗</button>
+          <button class="btn btn-ink form-submit" type="submit">Get in touch <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
         </form>
       </div>
-
       <footer class="footer">
-        <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>BrightDesk</a>
-        <span>Based in Accra, Ghana.</span>
+        <a class="wordmark" href="#top"><span class="wm-bright">Bright</span><span class="wm-desk">Desk</span></a>
+        <ul class="footer-channels">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg><span class="fname">Instagram</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span class="fname">Facebook</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/></svg><span class="fname">WhatsApp</span></li>
+        </ul>
+        <span class="footer-based">Based in Accra, Ghana.</span>
       </footer>
     </div>
   </section>
-
 </main>
 
 <!-- Live assistant modal -->
@@ -593,17 +571,43 @@
   /* ================= Page behaviour ================= */
   if (typeof document === "undefined") return;
 
-  /* Numbered steps: tap to activate, others fade */
+  /* How it works: tap a step, right visual swaps (landing illustration) */
+  var GLYPH = {
+    Instagram: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg>',
+    Facebook: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>',
+    WhatsApp: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/></svg>'
+  };
+  var CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  var TICKS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#53bdeb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4 4L14 9M10 17l1.5 1.5L20 10"/></svg>';
+  function stepVisual(n) {
+    if (n === "1") return ["Instagram","Facebook","WhatsApp"].map(function (name, i) {
+      return '<div class="channel-check" style="animation-delay:' + (i * 0.14) + 's"><span class="glyph">' + GLYPH[name] +
+        '</span><span class="cname">' + name + '</span><span class="check-circle">' + CHECK + '</span></div>';
+    }).join("");
+    if (n === "2") return '' +
+      '<p class="cbubble cbubble-out" style="animation-delay:0s">Hi! Are you still taking orders?<span class="stamp">2:00 am ' + TICKS + '</span></p>' +
+      '<p class="cbubble cbubble-in" style="animation-delay:.18s">Yes, we\u2019re here! What would you like to order?<span class="stamp">2:00 am</span></p>' +
+      '<p class="cbubble cbubble-out" style="animation-delay:.36s">Can I get it delivered in Accra?<span class="stamp">2:01 am ' + TICKS + '</span></p>';
+    return '<div class="order-illus"><p class="order-illus-head"><span class="check-circle">' + CHECK + '</span>Sample order placed</p>' +
+      '<dl><div class="orow"><dt>Item</dt><dd>1 \u00D7 Ankara tote bag</dd></div>' +
+      '<div class="orow"><dt>Deliver to</dt><dd>Accra</dd></div>' +
+      '<div class="orow ototal"><dt>Total</dt><dd>GH\u20B5205</dd></div></dl>' +
+      '<p class="order-illus-foot">Every order lands with you instantly, ready to deliver.</p></div>';
+  }
+  var howBody = document.getElementById("how-visual-body");
   var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
-  steps.forEach(function (step) {
-    step.addEventListener("click", function () {
-      steps.forEach(function (s) {
-        var on = s === step;
-        s.classList.toggle("active", on);
-        s.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+  function activateStep(step) {
+    steps.forEach(function (s) {
+      var on = s === step;
+      s.classList.toggle("active", on);
+      s.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    if (howBody) howBody.innerHTML = stepVisual(step.getAttribute("data-step"));
+  }
+  steps.forEach(function (step) {
+    step.addEventListener("click", function () { activateStep(step); });
   });
+  if (steps.length) activateStep(steps[0]);
 
   /* Contact form: static page, so open a prefilled email draft */
   var form = document.getElementById("contact-form");
@@ -614,9 +618,10 @@
     var name = document.getElementById("f-name").value.trim();
     var business = document.getElementById("f-business").value.trim();
     var phone = document.getElementById("f-phone").value.trim();
+    var channel = document.getElementById("f-channel").value;
     var message = document.getElementById("f-message").value.trim();
     var subject = "BrightDesk enquiry" + (business ? " \u2014 " + business : "");
-    var body = "Name: " + name + "\nBusiness: " + business + "\nPhone / WhatsApp: " + phone + "\n\n" + message;
+    var body = "Name: " + name + "\nBusiness: " + business + "\nPhone / WhatsApp: " + phone + "\nCustomers message on: " + channel + "\n\n" + message;
     note.textContent = "Your email app should now open with a draft addressed to lonner309@gmail.com. " +
       "This is a static page with no backend, so nothing is sent until you press send in your email app.";
     note.classList.add("show");
