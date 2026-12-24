@@ -545,7 +545,7 @@
     <div class="modal-head">
       <div class="chat-avatar" aria-hidden="true">BD</div>
       <div class="modal-head-text">
-        <p class="modal-title" id="chat-title">Sample store assistant <span class="sample-badge">Sample store</span></p>
+        <p class="modal-title" id="chat-title">BrightDesk assistant <span class="sample-badge">Sample store</span></p>
         <p class="modal-sub">A live demo &mdash; chat and place an order.</p>
       </div>
       <button class="modal-close" type="button" id="chat-close" aria-label="Close assistant">&times;</button>
@@ -554,7 +554,7 @@
     <div class="chips" id="chat-chips" aria-label="Quick replies"></div>
     <form class="modal-form" id="chat-form">
       <input id="chat-input" type="text" autocomplete="off" enterkeyhint="send"
-             placeholder="Type a message&hellip;" aria-label="Type a message to the sample store assistant">
+             placeholder="Type a message&hellip;" aria-label="Type a message to the BrightDesk assistant">
       <button class="send-btn" type="submit" aria-label="Send message">&uarr;</button>
     </form>
   </div>
@@ -564,220 +564,29 @@
 (function () {
   "use strict";
 
-  /* ================= Sample store engine (pure logic, testable) =================
-     Sample store catalogue — exactly the demo store's items and Accra delivery. */
-  var CATALOGUE = [
-    { id: "tote",     name: "Ankara tote bag",     price: 180, keywords: ["tote", "ankara bag", "bag"] },
-    { id: "scarf",    name: "Kente scarf",         price: 120, keywords: ["scarf", "kente"] },
-    { id: "shea",     name: "Shea butter gift set", price: 95, keywords: ["shea", "butter", "gift set", "gift"] },
-    { id: "bracelet", name: "Beaded bracelet",     price: 60,  keywords: ["bracelet", "beaded", "beads"] }
-  ];
-  var DELIVERY_ACCRA = 25;
-  var OUTSIDE_ACCRA = ["kumasi", "takoradi", "tamale", "cape coast", "sunyani", "ho ",
-    "koforidua", "tema", "kasoa", "outside accra", "outside of accra", "not in accra", "ashaiman"];
+  /* ================= BrightDesk live AI assistant =================
+     Real AI agent: messages go to the BrightDesk Apps Script body, which
+     asks the Groq brain (key stays server-side). No keyword replies. */
+  var AI_ENDPOINT = "https://script.google.com/macros/s/AKfycbxL3y4vZ1jYb-bwbX7VBliyiqk4KHKiVz4JhzsMHEQLcltL4bKwcK0bDkaAeL9jyi4/exec";
   var DEFAULT_CHIPS = ["See prices", "Order Ankara tote bag", "Delivery in Accra?", "I want the Kente scarf"];
+  var history = []; // [{role:"user"|"assistant", content:"..."}]
 
   function money(n) { return "GH\u20B5" + n; }
 
-  function catalogueText() {
-    var lines = CATALOGUE.map(function (item) { return "\u2022 " + item.name + " \u2014 " + money(item.price); });
-    return "Here be our sample store prices:\n" + lines.join("\n") +
-      "\n\nDelivery in Accra be " + money(DELIVERY_ACCRA) + ". Which one you want?";
+  function askAssistant() {
+    /* text/plain avoids CORS preflight; Apps Script redirects to a
+       cross-origin-readable JSON response. */
+    return fetch(AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "webchat", messages: history.slice(-20) })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
   }
 
-  function findItem(text) {
-    for (var i = 0; i < CATALOGUE.length; i++) {
-      var item = CATALOGUE[i];
-      for (var j = 0; j < item.keywords.length; j++) {
-        if (text.indexOf(item.keywords[j]) !== -1) return item;
-      }
-    }
-    return null;
-  }
-
-  function isOutsideAccra(text) {
-    var padded = " " + text + " ";
-    return OUTSIDE_ACCRA.some(function (place) { return padded.indexOf(place) !== -1; });
-  }
-
-  function cleanArea(raw) {
-    var area = raw.trim()
-      .replace(/^(deliver( it)?( to)?|i('m| am)?( in| at)?|in|at|to|area is|my area is)\s+/i, "")
-      .replace(/[.!?]+$/, "")
-      .trim();
-    if (!area) return "Accra";
-    return area.split(/\s+/).map(function (w) {
-      return w.charAt(0).toUpperCase() + w.slice(1);
-    }).join(" ");
-  }
-
-  function createEngine() {
-    var state = { item: null, area: null, stage: "idle" }; // idle | awaiting-area | awaiting-confirm | done
-
-    function orderCard() {
-      return {
-        label: "Sample store order",
-        item: state.item.name,
-        itemPrice: state.item.price,
-        area: state.area,
-        delivery: DELIVERY_ACCRA,
-        total: state.item.price + DELIVERY_ACCRA
-      };
-    }
-
-    function confirmPrompt() {
-      state.stage = "awaiting-confirm";
-      return {
-        replies: [
-          { text: "Sharp! Here be your order \u2014 check am well:" },
-          { card: orderCard() },
-          { text: "Make I confirm am for you?" }
-        ],
-        chips: ["Confirm order", "Change item"]
-      };
-    }
-
-    function startOrder(item) {
-      state.item = item;
-      if (state.area) return confirmPrompt();
-      state.stage = "awaiting-area";
-      return {
-        replies: [{ text: "Nice choice! The " + item.name + " be " + money(item.price) +
-          ". Where in Accra make we deliver am to? Delivery be " + money(DELIVERY_ACCRA) + "." }],
-        chips: ["Osu, Accra", "East Legon, Accra", "Madina, Accra"]
-      };
-    }
-
-    function respond(rawInput) {
-      var raw = String(rawInput || "").trim();
-      var text = raw.toLowerCase();
-      if (!raw) return { replies: [], chips: DEFAULT_CHIPS };
-
-      var item = findItem(text);
-      var wantsPrice = /(price|cost|how much|see prices|catalog|menu|what do you sell|what.*(get|have))/.test(text);
-      var wantsDelivery = /(deliver|delivery|ship|send am|bring am)/.test(text);
-      var wantsOrder = /(order|buy|want|take|need|get me|i go take|make i)/.test(text);
-      var greeting = /^(hi|hello|hey|akwaaba|good (morning|afternoon|evening)|yo)\b/.test(text);
-      var thanks = /(thank|medaase|nice one|sharp)/.test(text) && state.stage !== "awaiting-confirm";
-      var yes = /^(yes|yeah|yep|ok|okay|sure|confirm|confirm order|go ahead|do am|correct)\b/.test(text);
-      var no = /^(no|nope|change|cancel|change item|not now)\b/.test(text);
-
-      /* --- Confirm / change --- */
-      if (state.stage === "awaiting-confirm") {
-        if (yes) {
-          var card = orderCard();
-          state.stage = "done";
-          return {
-            replies: [
-              { text: "Order confirmed! \uD83C\uDF89 Your " + card.item + " go reach you for " +
-                card.area + ". Total be " + money(card.total) + " (item " + money(card.itemPrice) +
-                " + delivery " + money(card.delivery) + ")." },
-              { text: "This be a sample store, so no real order don go anywhere \u2014 but imagine this same assistant answering your own shop customers, day and night." }
-            ],
-            chips: ["Order another item", "See prices"]
-          };
-        }
-        if (no || item) {
-          state.item = null; state.stage = "idle";
-          if (item && !no) return startOrder(item);
-          return {
-            replies: [{ text: "No wahala! Which item you want instead?" }, { text: catalogueText() }],
-            chips: DEFAULT_CHIPS
-          };
-        }
-      }
-
-      /* --- Restart after a finished order --- */
-      if (/(order another|another item|again)/.test(text)) {
-        state.item = null; state.area = null; state.stage = "idle";
-        return { replies: [{ text: "Sure! " + catalogueText() }], chips: DEFAULT_CHIPS };
-      }
-
-      /* --- Outside Accra: sample store delivers in Accra only --- */
-      if (isOutsideAccra(text)) {
-        return {
-          replies: [{ text: "Ah, sorry o \u2014 this sample store dey deliver in Accra only, delivery be " +
-            money(DELIVERY_ACCRA) + ". If you get an Accra area we fit deliver to, tell me am." }],
-          chips: state.item ? ["Osu, Accra", "East Legon, Accra"] : DEFAULT_CHIPS
-        };
-      }
-
-      /* --- Answering the area question --- */
-      if (state.stage === "awaiting-area" && state.item && !item && !wantsPrice) {
-        state.area = cleanArea(raw);
-        return confirmPrompt();
-      }
-
-      /* --- Specific item mentioned --- */
-      if (item) {
-        if (wantsPrice && !wantsOrder) {
-          return {
-            replies: [{ text: "The " + item.name + " be " + money(item.price) +
-              ". Delivery in Accra be " + money(DELIVERY_ACCRA) + ". You want make I order am for you?" }],
-            chips: ["Order " + item.name, "See prices"]
-          };
-        }
-        if (/(accra)/.test(text) && !state.area && /(deliver|in accra|to accra)/.test(text)) {
-          state.area = "Accra";
-        }
-        return startOrder(item);
-      }
-
-      /* --- Prices / catalogue --- */
-      if (wantsPrice) {
-        return { replies: [{ text: catalogueText() }], chips: DEFAULT_CHIPS };
-      }
-
-      /* --- Delivery question --- */
-      if (wantsDelivery) {
-        if (/accra/.test(text)) {
-          return {
-            replies: [{ text: "Yes o, we dey deliver in Accra \u2014 delivery be " + money(DELIVERY_ACCRA) +
-              ". Which item you want, and where in Accra you dey?" }],
-            chips: DEFAULT_CHIPS
-          };
-        }
-        return {
-          replies: [{ text: "This sample store dey deliver in Accra, delivery be " + money(DELIVERY_ACCRA) +
-            ". Where in Accra make we bring am?" }],
-          chips: DEFAULT_CHIPS
-        };
-      }
-
-      /* --- Generic order intent, no item yet --- */
-      if (wantsOrder) {
-        return {
-          replies: [{ text: "Sharp, I fit take your order now-now. " + catalogueText() }],
-          chips: DEFAULT_CHIPS
-        };
-      }
-
-      /* --- Greeting / thanks --- */
-      if (greeting) {
-        return {
-          replies: [{ text: "Akwaaba! Welcome to our sample store. Ask me about prices or delivery, or place an order \u2014 I dey here." }],
-          chips: DEFAULT_CHIPS
-        };
-      }
-      if (thanks) {
-        return {
-          replies: [{ text: "You be welcome! Anything else you want check for the sample store?" }],
-          chips: DEFAULT_CHIPS
-        };
-      }
-
-      /* --- Fallback --- */
-      return {
-        replies: [{ text: "I hear you! For this sample store, I fit help with prices, Accra delivery (" +
-          money(DELIVERY_ACCRA) + ") and orders. " + catalogueText() }],
-        chips: DEFAULT_CHIPS
-      };
-    }
-
-    return { respond: respond, state: state };
-  }
-
-  var api = { CATALOGUE: CATALOGUE, DELIVERY_ACCRA: DELIVERY_ACCRA, DEFAULT_CHIPS: DEFAULT_CHIPS, createEngine: createEngine };
+  var api = { AI_ENDPOINT: AI_ENDPOINT, DEFAULT_CHIPS: DEFAULT_CHIPS, askAssistant: askAssistant };
   if (typeof window !== "undefined") window.BrightDesk = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
@@ -822,7 +631,6 @@
   var chatForm = document.getElementById("chat-form");
   var chatInput = document.getElementById("chat-input");
   var closeBtn = document.getElementById("chat-close");
-  var engine = createEngine();
   var started = false;
   var lastFocus = null;
 
@@ -850,7 +658,7 @@
     }
     var label = document.createElement("p");
     label.className = "order-card-label";
-    label.textContent = card.label;
+    label.textContent = card.label || "Sample store order";
     var item = document.createElement("p");
     item.className = "order-card-item";
     item.textContent = card.item;
@@ -875,15 +683,24 @@
       btn.type = "button";
       btn.className = "chip";
       btn.textContent = chip;
-      btn.addEventListener("click", function () { send(chip); });
+      btn.addEventListener("click", function () {
+        if (chip === "Try again") {
+          var last = history.filter(function (m) { return m.role === "user"; }).pop();
+          if (last) { history.pop(); send(last.content); return; }
+        }
+        send(chip);
+      });
       chipsEl.appendChild(btn);
     });
   }
 
+  var sending = false;
   function send(text) {
     var value = String(text || "").trim();
-    if (!value) return;
+    if (!value || sending) return;
+    sending = true;
     addMessage(value, "user");
+    history.push({ role: "user", content: value });
     setChips([]);
     var typing = document.createElement("div");
     typing.className = "msg-typing";
@@ -891,18 +708,34 @@
     typing.innerHTML = "<span></span><span></span><span></span>";
     messagesEl.appendChild(typing);
     scrollChat();
-    var result = engine.respond(value);
-    window.setTimeout(function () {
+    askAssistant().then(function (data) {
       typing.remove();
-      result.replies.forEach(function (reply, i) {
-        window.setTimeout(function () {
-          if (reply.card) addOrderCard(reply.card);
-          else addMessage(reply.text, "bot");
-          if (i === result.replies.length - 1) setChips(result.chips);
-        }, i * 260);
-      });
-      if (!result.replies.length) setChips(result.chips);
-    }, 620);
+      sending = false;
+      if (!data || !data.reply) throw new Error("empty reply");
+      history.push({ role: "assistant", content: data.reply });
+      addMessage(data.reply, "bot");
+      if (data.orderConfirmed && data.order) {
+        addOrderCard({
+          label: "Sample store order",
+          item: data.order.item || "Order",
+          itemPrice: data.order.itemPrice,
+          area: data.order.location || "Accra",
+          delivery: data.order.deliveryFee,
+          total: data.order.total
+        });
+        setChips(["Order another item", "See prices"]);
+      } else if (data.ok === false) {
+        setChips(["Try again", "See prices"]);
+      } else {
+        setChips(DEFAULT_CHIPS);
+      }
+    }).catch(function () {
+      typing.remove();
+      sending = false;
+      addMessage("Sorry, the live assistant could not be reached just now. " +
+        "Check your connection and try again, or use Get in touch below.", "bot");
+      setChips(["Try again", "See prices"]);
+    });
   }
 
   function openChat() {
