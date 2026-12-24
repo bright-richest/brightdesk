@@ -215,6 +215,40 @@ h2 .dim-it{color:var(--dim)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
+
+/* premium motion */
+@keyframes hero-word{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+h1 .w{display:inline-block;animation:hero-word .9s cubic-bezier(.22,1,.36,1) both}
+h1 .w:nth-child(2){animation-delay:.12s}h1 .w:nth-child(3){animation-delay:.24s}
+.hero .eyebrow,.hero-sub,.hero-actions,.hero-note,.channel-row{animation:rise-in .8s cubic-bezier(.22,1,.36,1) both}
+.hero-sub{animation-delay:.35s}.hero-actions{animation-delay:.5s}.hero-note{animation-delay:.62s}.channel-row{animation-delay:.74s}
+.channel-circle{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.channel-circle:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 10px 24px rgba(26,23,18,.12)}
+.chat-figure .chat-card{animation:floaty 7s ease-in-out infinite;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.chat-figure:hover .chat-card{transform:translateY(-4px);box-shadow:0 44px 90px rgba(60,48,28,.34),0 0 0 1px rgba(0,0,0,.1)}
+.btn{transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}.btn-ink:hover{box-shadow:0 16px 36px rgba(26,23,18,.28)}
+.nav{transition:box-shadow .3s,transform .3s}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+.who-list li{transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s}
+.who-list li:hover{transform:translateY(-3px);background:#fff;box-shadow:0 12px 28px rgba(60,48,28,.10)}
+.step{transition:opacity .3s,background .3s,border-color .3s,box-shadow .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+.step:hover{transform:translateX(4px)}
+.how-visual .chat-card{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.marquee-band{overflow:hidden;border-block:1px solid var(--border);background:#fff;padding:18px 0}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:marquee 28s linear infinite;font-weight:700;text-transform:lowercase;letter-spacing:-.01em;color:var(--dim);white-space:nowrap}
+.marquee-band:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{display:inline-flex;align-items:center;gap:48px}
+.marquee-track i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.form-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.form-card:hover{transform:translateY(-3px)}
+.field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(201,151,47,.15)}
+@media (prefers-reduced-motion:reduce){.marquee-track,.chat-figure .chat-card{animation:none}.reveal{opacity:1;transform:none}}
 </style>
 <style id="live-demo-css">
 
@@ -349,7 +383,7 @@ h2 .dim-it{color:var(--dim)}
     <div class="wrap">
       <div class="rise">
         <p class="eyebrow">AI assistants for Ghana&rsquo;s businesses</p>
-        <h1>Your shop, <span class="serif-it">always</span> open.</h1>
+        <h1><span class="w">Your shop,</span> <span class="w serif-it">always</span> <span class="w">open.</span></h1>
         <p class="hero-sub"><strong>Turn customer messages into orders, around the clock.</strong> An AI assistant for your shop on Instagram, Facebook and WhatsApp.</p>
         <div class="hero-actions">
           <button class="btn btn-ink" type="button" data-open-chat>Try a live assistant <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
@@ -390,19 +424,20 @@ h2 .dim-it{color:var(--dim)}
     </div>
   </section>
 
-  <section class="light" id="what-we-do">
+  <div class="marquee-band" aria-hidden="true"><div class="marquee-track"><span>instagram <i></i> facebook <i></i> whatsapp <i></i> replies in seconds <i></i> orders taken <i></i> even at 2am <i></i></span><span>instagram <i></i> facebook <i></i> whatsapp <i></i> replies in seconds <i></i> orders taken <i></i> even at 2am <i></i></span></div></div>
+<section class="light" id="what-we-do">
     <div class="wrap">
-      <div class="what-block">
+      <div class="what-block reveal">
         <p class="label">What we do</p>
         <h2>No missed messages. <span style="color:var(--faint)">No missed opportunities.</span></h2>
         <p class="what-body">BrightDesk builds AI assistants that answer customer questions and take orders for your shop on Instagram, Facebook and WhatsApp, day and night.</p>
       </div>
-      <p class="pull-line">Every DM gets an answer. Every order gets taken. <span class="serif-it">Even at 2am.</span></p>
+      <p class="pull-line reveal">Every DM gets an answer. Every order gets taken. <span class="serif-it">Even at 2am.</span></p>
     </div>
   </section>
 
   <section class="light ruled" id="how-it-works">
-    <div class="wrap how-grid">
+    <div class="wrap how-grid reveal">
       <div>
         <p class="label">How it works</p>
         <h2>Set up. Switch on. <span class="serif-it dim-it">Keep selling.</span></h2>
@@ -442,12 +477,12 @@ h2 .dim-it{color:var(--dim)}
 
   <section class="light ruled" id="who-its-for">
     <div class="wrap">
-      <div class="who-head">
+      <div class="who-head reveal">
         <p class="label center">Who it&rsquo;s for</p>
         <h2>For businesses that <span class="serif-it">sell in the chat.</span></h2>
         <p class="who-sub">Built for small businesses, including online shops and boutiques running Instagram, Facebook or TikTok ads.</p>
       </div>
-      <div class="who-card">
+      <div class="who-card reveal reveal-d1">
         <ul class="who-list">
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Online shops &amp; boutiques</li>
           <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Electronics &amp; appliance stores</li>
@@ -462,7 +497,7 @@ h2 .dim-it{color:var(--dim)}
 
   <section class="closing" id="lets-talk">
     <div class="wrap closing-inner">
-      <div class="closing-grid">
+      <div class="closing-grid reveal">
         <div>
           <p class="label dark">Let&rsquo;s talk</p>
           <h2>Keep your shop <span class="serif-it">open.</span></h2>
@@ -608,6 +643,23 @@ h2 .dim-it{color:var(--dim)}
     step.addEventListener("click", function () { activateStep(step); });
   });
   if (steps.length) activateStep(steps[0]);
+
+
+  /* scroll reveal + gentle step auto-advance */
+  var revealEls=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.15});
+    revealEls.forEach(function(el){io.observe(el);});
+  }else{revealEls.forEach(function(el){el.classList.add("in");});}
+  var stepIdx=0, stepTimer=null, howSection=document.getElementById("how-it-works");
+  function cycleSteps(){stepTimer=setInterval(function(){stepIdx=(stepIdx+1)%steps.length;activateStep(steps[stepIdx]);},4200);}
+  if(howSection && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting && !stepTimer) cycleSteps();
+      if(!e.isIntersecting && stepTimer){clearInterval(stepTimer);stepTimer=null;}
+    });},{threshold:.35}).observe(howSection);
+  }
+  steps.forEach(function(step,i){step.addEventListener("click",function(){stepIdx=i;if(stepTimer){clearInterval(stepTimer);stepTimer=null;cycleSteps();}});});
 
   /* Contact form: static page, so open a prefilled email draft */
   var form = document.getElementById("contact-form");
