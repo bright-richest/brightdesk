@@ -545,8 +545,8 @@
     <div class="modal-head">
       <div class="chat-avatar" aria-hidden="true">BD</div>
       <div class="modal-head-text">
-        <p class="modal-title" id="chat-title">BrightDesk assistant <span class="sample-badge">Sample store</span></p>
-        <p class="modal-sub">A live demo &mdash; chat and place an order.</p>
+        <p class="modal-title" id="chat-title">Adjoa&rsquo;s Closet <span class="sample-badge">Live demo</span></p>
+        <p class="modal-sub">Osu, Accra &mdash; open Mon&ndash;Sat, 8am&ndash;8pm.</p>
       </div>
       <button class="modal-close" type="button" id="chat-close" aria-label="Close assistant">&times;</button>
     </div>
@@ -568,7 +568,7 @@
      Real AI agent: messages go to the BrightDesk Apps Script body, which
      asks the Groq brain (key stays server-side). No keyword replies. */
   var AI_ENDPOINT = "https://script.google.com/macros/s/AKfycbxL3y4vZ1jYb-bwbX7VBliyiqk4KHKiVz4JhzsMHEQLcltL4bKwcK0bDkaAeL9jyi4/exec";
-  var DEFAULT_CHIPS = ["See prices", "Order Ankara tote bag", "Delivery in Accra?", "I want the Kente scarf"];
+  var DEFAULT_CHIPS = ["See dresses", "Order Ankara dress", "Delivery to Kumasi?", "Where is your shop?"];
   var history = []; // [{role:"user"|"assistant", content:"..."}]
 
   function money(n) { return "GH\u20B5" + n; }
@@ -658,7 +658,7 @@
     }
     var label = document.createElement("p");
     label.className = "order-card-label";
-    label.textContent = card.label || "Sample store order";
+    label.textContent = card.label || "Order confirmed";
     var item = document.createElement("p");
     item.className = "order-card-item";
     item.textContent = card.item;
@@ -716,16 +716,16 @@
       addMessage(data.reply, "bot");
       if (data.orderConfirmed && data.order) {
         addOrderCard({
-          label: "Sample store order",
+          label: "Order confirmed",
           item: data.order.item || "Order",
           itemPrice: data.order.itemPrice,
           area: data.order.location || "Accra",
           delivery: data.order.deliveryFee,
           total: data.order.total
         });
-        setChips(["Order another item", "See prices"]);
+        setChips(["Order another dress", "See dresses"]);
       } else if (data.ok === false) {
-        setChips(["Try again", "See prices"]);
+        setChips(["Try again", "See dresses"]);
       } else {
         setChips(DEFAULT_CHIPS);
       }
@@ -734,7 +734,7 @@
       sending = false;
       addMessage("Sorry, the live assistant could not be reached just now. " +
         "Check your connection and try again, or use Get in touch below.", "bot");
-      setChips(["Try again", "See prices"]);
+      setChips(["Try again", "See dresses"]);
     });
   }
 
@@ -746,7 +746,7 @@
     if (!started) {
       started = true;
       window.setTimeout(function () {
-        addMessage("Akwaaba! Welcome to our sample store. Ask me about prices or delivery, or place an order \u2014 I dey here, even at 2am.", "bot");
+        addMessage("Akwaaba! Welcome to Adjoa\u2019s Closet. Which dress are you looking for today \u2014 I dey here, even at 2am.", "bot");
         setChips(DEFAULT_CHIPS);
       }, 250);
     }
