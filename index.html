@@ -622,10 +622,10 @@ h2 .dim-it{color:var(--dim)}
     var message = document.getElementById("f-message").value.trim();
     var subject = "BrightDesk enquiry" + (business ? " \u2014 " + business : "");
     var body = "Name: " + name + "\nBusiness: " + business + "\nPhone / WhatsApp: " + phone + "\nCustomers message on: " + channel + "\n\n" + message;
-    note.textContent = "Your email app should now open with a draft addressed to lonner309@gmail.com. " +
+    note.textContent = "Your email app should now open with a draft addressed to briight.business@gmail.com. " +
       "This is a static page with no backend, so nothing is sent until you press send in your email app.";
     note.classList.add("show");
-    window.location.href = "mailto:lonner309@gmail.com?subject=" +
+    window.location.href = "mailto:briight.business@gmail.com?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
 
