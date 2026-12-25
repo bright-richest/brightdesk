@@ -3,6 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" id="theme-color" content="#faf8f3">
+<script>
+(function(){try{
+  var saved=localStorage.getItem("brightdesk-theme");
+  var theme=(saved==="dark"||saved==="light")?saved:
+    (window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.setAttribute("data-theme",theme);
+  document.documentElement.style.colorScheme=theme;
+  var m=document.getElementById("theme-color");
+  if(m)m.setAttribute("content",theme==="dark"?"#0c100e":"#faf8f3");
+}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
 <title>BrightDesk</title>
 <meta name="description" content="BrightDesk builds AI assistants that answer customer questions and take orders for your shop on Instagram, Facebook and WhatsApp, day and night.">
 <link rel="icon" href="data:,">
@@ -13,7 +25,7 @@
 :root{
   --bg:#faf8f3;--cream:#faf8f3;--surface:#fff;--text:#1a1712;--dim:#6f6a5e;--faint:#a39b8a;
   --border:#e7e0d0;--accent:#14532d;--ink:#12100d;--green-band:#0d2b1a;--gold:#c9972f;--gold-soft:#d8b25c;--live:#1ed760;
-  --paper:#faf8f3;--muted:#6f6a5e;--line:#e7e0d0;--line-soft:#e7e0d0;--green:#14532d;--gold-bright:#d8b25c;--bubble-in:#f4f0e4;
+  --paper:#faf8f3;--white:#fff;color-scheme:light;--muted:#6f6a5e;--line:#e7e0d0;--line-soft:#e7e0d0;--green:#14532d;--gold-bright:#d8b25c;--bubble-in:#f4f0e4;
   --font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Newsreader",Georgia,serif;
 }
@@ -249,6 +261,64 @@ h1 .w:nth-child(2){animation-delay:.12s}h1 .w:nth-child(3){animation-delay:.24s}
 .form-card:hover{transform:translateY(-3px)}
 .field input:focus,.field select:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(201,151,47,.15)}
 @media (prefers-reduced-motion:reduce){.marquee-track,.chat-figure .chat-card{animation:none}.reveal{opacity:1;transform:none}}
+/* ===== dark mode ===== */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c100e;--cream:#0c100e;--surface:#171d19;--white:#1a211c;
+  --text:#f2eee3;--dim:#b8b1a1;--faint:#8f897b;
+  --border:#2b332d;--line:#2b332d;--line-soft:#242b26;
+  --accent:#8fd0a8;--green-band:#081f12;--paper:#101512;--muted:#b8b1a1;
+  --bubble-in:#1d241f;
+}
+body,.hero,section.light,.marquee-band,.who-card,.form-card,.modal-panel,.modal-head,.step,.who-list li,.btn,.channel-circle,.field input,.field select,.field textarea,.chip,.msg-bot,.modal-form input{
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease;
+}
+html[data-theme="dark"] .paper-dots{background-image:radial-gradient(circle,rgba(242,238,227,.08) 1px,transparent 1.1px)}
+html[data-theme="dark"] .nav{border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+html[data-theme="dark"] h1 .serif-it,html[data-theme="dark"] .who-head h2 .serif-it{color:#a79e8b}
+html[data-theme="dark"] .btn-ink{background:#f2eee3;color:#14120e;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+html[data-theme="dark"] .btn-ink:hover{background:#fff;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+html[data-theme="dark"] .btn-white{background:var(--surface);color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+html[data-theme="dark"] .channel-circle{background:var(--surface);color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+html[data-theme="dark"] .channel-circle:hover{box-shadow:0 10px 24px rgba(0,0,0,.45)}
+html[data-theme="dark"] .chat-card{box-shadow:0 36px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme="dark"] .chat-figure:hover .chat-card{box-shadow:0 44px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+html[data-theme="dark"] .step.active{background:var(--surface);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+html[data-theme="dark"] .step-num{background:#232b25}
+html[data-theme="dark"] .step.active .step-num{background:#f2eee3;color:#14120e}
+html[data-theme="dark"] .who-card{background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+html[data-theme="dark"] .who-list li{background:#1e2620}
+html[data-theme="dark"] .who-list li:hover{background:#252f28;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+html[data-theme="dark"] .marquee-band{background:#101512}
+html[data-theme="dark"] .form-card{background:#101512;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea{background:#18201a}
+html[data-theme="dark"] .form-note{background:rgba(216,178,92,.14);color:var(--gold-soft)}
+/* live chat modal in dark */
+html[data-theme="dark"] .modal-overlay{background:rgba(0,0,0,.62)}
+html[data-theme="dark"] .modal-close{color:var(--text)}
+html[data-theme="dark"] .modal-close:hover{border-color:var(--gold)}
+html[data-theme="dark"] .sample-badge{color:var(--gold-soft)}
+html[data-theme="dark"] .modal-messages{background-image:radial-gradient(circle,rgba(242,238,227,.06) 1px,transparent 1.1px)}
+html[data-theme="dark"] .msg-bot{box-shadow:0 4px 16px rgba(0,0,0,.3)}
+html[data-theme="dark"] .msg-user{background:#14532d;color:#faf8f3}
+html[data-theme="dark"] .order-card{color:#faf8f3}
+html[data-theme="dark"] .order-card-row strong{color:#faf8f3}
+html[data-theme="dark"] .chip{color:var(--text)}
+html[data-theme="dark"] .modal-form input{color:var(--text)}
+html[data-theme="dark"] .send-btn{background:#f2eee3;color:#14120e}
+html[data-theme="dark"] .send-btn:hover{background:var(--gold-soft)}
+/* theme toggle */
+.theme-toggle{flex:none;width:42px;height:42px;margin-left:auto;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;transition:background .25s,transform .25s}
+.theme-toggle:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .icon-sun{display:none}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media(min-width:768px){.theme-toggle{margin-left:0}}
+@media(max-width:480px){.nav{padding-left:18px}.nav-cta{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){body,.hero,section.light,.marquee-band,.who-card,.form-card,.modal-panel{transition:none}}
+
 </style>
 <style id="live-demo-css">
 
@@ -271,6 +341,7 @@ h1 .w:nth-child(2){animation-delay:.12s}h1 .w:nth-child(3){animation-delay:.24s}
     padding:22px 24px;border-bottom:1px solid var(--line);
     background:var(--cream);
   }
+  .chat-avatar{width:44px;height:44px;border-radius:50%;background:#14532d;color:#faf8f3;font-weight:800;font-size:14px;display:grid;place-items:center;flex:none}
   .modal-head-text{flex:1;min-width:0}
   .modal-title{font-weight:700;font-size:1.12rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .sample-badge{
@@ -375,6 +446,10 @@ h1 .w:nth-child(2){animation-delay:.12s}h1 .w:nth-child(3){animation-delay:.24s}
       <a href="#how-it-works">How it works</a>
       <a href="#who-its-for">Who it&rsquo;s for</a>
     </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Dark / light mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <a class="nav-cta" href="#lets-talk">Get in touch <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </nav>
 </header>
@@ -605,6 +680,37 @@ h1 .w:nth-child(2){animation-delay:.12s}h1 .w:nth-child(3){animation-delay:.24s}
 
   /* ================= Page behaviour ================= */
   if (typeof document === "undefined") return;
+
+  /* Dark / light mode: saved choice wins, else follow the system */
+  var themeToggle = document.getElementById("theme-toggle");
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function applyTheme(theme, save) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+    var meta = document.getElementById("theme-color");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0c100e" : "#faf8f3");
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (save) { try { localStorage.setItem("brightdesk-theme", theme); } catch (e) {} }
+  }
+  applyTheme(currentTheme(), false);
+  if (themeToggle) themeToggle.addEventListener("click", function () {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+  });
+  if (window.matchMedia) {
+    var schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    var onSchemeChange = function (event) {
+      var saved = null;
+      try { saved = localStorage.getItem("brightdesk-theme"); } catch (e) {}
+      if (saved !== "dark" && saved !== "light") applyTheme(event.matches ? "dark" : "light", false);
+    };
+    if (schemeQuery.addEventListener) schemeQuery.addEventListener("change", onSchemeChange);
+    else if (schemeQuery.addListener) schemeQuery.addListener(onSchemeChange);
+  }
 
   /* How it works: tap a step, right visual swaps (landing illustration) */
   var GLYPH = {
